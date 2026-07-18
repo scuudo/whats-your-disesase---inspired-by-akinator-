@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medinator - Hasil Diagnosa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+            min-height: 100vh;
+            color: #333;
+            box-sizing: border-box;
+        }
+        
+        .container {
+            display: flex;
+            gap: 25px;
+            max-width: 1100px;
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap; 
+        }
+
+        .result-card, .info-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 500px; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            flex: 1 1 400px;
+            box-sizing: border-box;
+        }
+
+        .result-card {
+            text-align: center;
+        }
+
+        .info-card {
+            text-align: left; 
+        }
+
+        h1 {
+            color: #0f766e;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .info-card h1 {
+            border-bottom: 2px solid #ccfbf1;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-title {
+            color: #0d9488;
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+        }
+
+        .info-section {
+            margin-bottom: 20px;
+        }
+
+        .info-section h3 {
+            font-size: 1rem;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .info-section p {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .result-list {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .result-item {
+            background: #f1f5f9;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .disease-name {
+            color: #1e293b;
+            text-transform: capitalize;
+        }
+
+        .probability {
+            color: #0d9488;
+            background: #ccfbf1;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .restart-btn {
+            background: #0ea5e9;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            display: inline-block;
+            transition: background 0.3s ease;
+            width: 80%;
+            text-align: center;
+        }
+
+        .restart-btn:hover {
+            background: #0284c7;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="result-card">
+            <h1>Hasil Diagnosa Medinator</h1>
+            
+            <div class="result-list">
+                {% for item in hasil %}
+                <div class="result-item">
+                    <span class="disease-name">{{ item.disease }}</span>
+                    <span class="probability">{{ item.probability }}%</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <a href="/" class="restart-btn">Main Lagi ↻</a>
+        </div>
+
+        <div class="info-card">
+            <h1>Detail Penyakit</h1>
+            
+            <h2 class="info-title">{{ top_disease }}</h2>
+            
+            <div class="info-section">
+                <h3>📝 Deskripsi Singkat</h3>
+                <p>{{ info_penyakit.deskripsi }}</p>
+            </div>
+
+            <div class="info-section">
+                <h3>💡 Saran Tindakan</h3>
+                <p style="white-space: pre-line;">{{ info_penyakit.saran }}</p>
+            </div>
+            
+        </div>
+    </div>
+
+</body>
+</html>
